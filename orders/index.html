@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My orders">
+<title>My orders (example)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#111214;color:#F2F2F2;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;background:none;border:0;padding:0;color:inherit}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:600px;margin:0 auto;padding-top:env(safe-area-inset-top)}
+.top{height:64px;flex:none;padding:12px 8px 0;display:flex;align-items:center;position:relative}
+.back{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.top h1{position:absolute;left:0;right:0;margin:0;text-align:center;font-size:20px;font-weight:700;pointer-events:none}
+.tag{position:absolute;right:16px;top:26px;font-size:11px;font-weight:600;letter-spacing:.06em;color:#A6A9AE;border:1px solid #3A3D42;border-radius:6px;padding:3px 7px}
+.tabs{height:48px;flex:none;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #26282C}
+.tabs button{height:48px;font-size:17px;font-weight:500;color:#A6A9AE}
+.tabs button.on{font-weight:600;color:#5CC6D0;border-bottom:2px solid #5CC6D0}
+.chips{height:64px;flex:none;padding:12px 16px;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar,.list::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:40px;padding:0 18px;border-radius:20px;border:1px solid #3A3D42;color:#E6E7E9;font-size:15px;font-weight:500;white-space:nowrap}
+.chips button.on{background:#1C3A3E;border-color:#1C3A3E;color:#8FDCE3;font-weight:600}
+.list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.row{height:112px;padding:0 12px 0 16px;display:flex;align-items:center;gap:16px;border-bottom:1px solid #26282C;text-decoration:none;color:#F2F2F2}
+.tile{position:relative;flex:none;width:88px;height:88px;border-radius:10px;background:#E7E3DD}
+.tile img{width:88px;height:88px;border-radius:10px;object-fit:cover;display:block}
+.badge{position:absolute;right:-7px;bottom:-7px;width:30px;height:30px;border-radius:15px;border:3px solid #111214;display:flex;align-items:center;justify-content:center}
+.done{background:#2E9E6A}.sent{background:#4A4D53}.cancelled{background:#C9662A}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.name{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:15px;color:#d9dbde;line-height:1.35}
+.meta span{color:#A6A9AE}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:120px;gap:8px}
+.empty b{font-size:18px;font-weight:600}.empty span{font-size:15px;color:#A6A9AE}
+nav{flex:none;border-top:1px solid #26282C;padding:8px 4px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);background:#111214}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#A6A9AE;font-size:12px;height:62px}
+nav button.on{color:#5CC6D0;font-weight:600}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="back" aria-label="Back"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+    <h1>My orders</h1>
+    <span class="tag">EXAMPLE</span>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="sold">
+  </div>
+  <nav>
+    <button><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button>
+    <button><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Sell</button>
+    <button><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Inbox</button>
+    <button class="on"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 6 0 0 1 16 0z"/></svg>Profile</button>
+  </nav>
+</div>
+<script>
+var IMG = 'dyson.jpg';
+var NAME = 'Dyson Supersonic HD08 – New';
+var PRICE = '£149.99';
+var statuses = 'done sent done done done sent done cancelled done sent done done done sent done cancelled done sent done done done sent done cancelled done done sent done done done'.split(' ');
+var statusText = { done: 'Payment successful!', sent: 'Sent to buyer!', cancelled: 'Cancelled' };
+var icons = {
+  done: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+  sent: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+  cancelled: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+var chevron = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A6A9AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 6l6 6-6 6"/></svg>';
+var state = { tab: 'sold', filter: 'all' };
+
+function render() {
+  document.getElementById('tabs').innerHTML = [['sold','Sold'],['bought','Bought']].map(function (t) {
+    return '<button class="' + (state.tab === t[0] ? 'on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>';
+  }).join('');
+  var box = document.getElementById('sold');
+  if (state.tab === 'bought') {
+    box.style.cssText = 'flex:1;display:flex';
+    box.innerHTML = '<div class="empty"><b>No purchases yet</b><span>Items you buy will show up here.</span></div>';
+    return;
+  }
+  box.style.cssText = 'flex:1;min-height:0;display:flex;flex-direction:column';
+  var chips = [['all','All'],['progress','In progress'],['cancelled','Cancelled'],['completed','Completed']].map(function (c) {
+    return '<button class="' + (state.filter === c[0] ? 'on' : '') + '" data-filter="' + c[0] + '">' + c[1] + '</button>';
+  }).join('');
+  var rows = statuses.filter(function (s) {
+    var f = state.filter;
+    if (f === 'progress') return s === 'sent';
+    if (f === 'cancelled') return s === 'cancelled';
+    if (f === 'completed') return s === 'done';
+    return true;
+  }).map(function (s) {
+    return '<a href="#" class="row" onclick="return false"><div class="tile"><img src="' + IMG + '" alt=""><div class="badge ' + s + '">' + icons[s] + '</div></div>' +
+      '<div class="info"><span class="name">' + NAME + '</span><span class="meta">' + PRICE + '<br><span>' + statusText[s] + '</span></span></div>' + chevron + '</a>';
+  }).join('');
+  box.innerHTML = '<div class="chips">' + chips + '</div><div class="list">' + rows + '</div>';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.tab) { state.tab = b.dataset.tab; render(); }
+  if (b.dataset.filter) { state.filter = b.dataset.filter; render(); }
+});
+render();
+</script>
+</body>
+</html>
